@@ -22,10 +22,9 @@
     - 배치: 페이지 전체가 이 미니어처 방의 벽면이다.
       · 히어로: 못 하나에 두 줄로 매단 클래식 레드 리본 명패 '루미 비서실' 아래,
         방 일러스트를 핑크 액자에 끼워 벽에 건다. 그 옆(넓은 화면)에 명패와 '근무 중' 표시가 나란히 선다.
-      · '지금 돌아가는 일': 벽 선반 위에 세워 둔 현황판 여섯 개
-        (엔화=크림 버터 영수증지, 여행=핑크빛 여행표, 일정=라일락빛 달력 메모,
-        출석=복숭아빛 쿠폰 메모, 주문=살구빛 택배 전표,
-        납부할 세금=민트빛 지방세 고지서 — 맨 아래 한 줄을 꽉 채운다).
+      · '지금 돌아가는 일': 벽 선반 위에 세워 둔 현황판 네 개
+        (환율=크림 버터 영수증지, 여행=핑크빛 여행표, 일정=라일락빛 달력 메모,
+        납부할 세금=민트빛 지방세 고지서 — 지금은 완납 상태만 짧게 적어 둔다).
       · '루미한테 바로 시키기': 책상 위에 가지런히 놓인 크림 메모 카드 세 장.
         왼쪽 네모 상자는 누르면 체크가 찍히고, 카드마다 '루미에게 맡기기' 단추가 붙는다.
       · '연결된 공간 & 빠른 이동': 벽에 붙은 연결 문패 배지 다섯 개와,
@@ -90,8 +89,7 @@
 .now-card--fx   { --fx-up: #C2294A; --fx-down: #2B6CB0; --fx-hit-bg: #C81F36; --fx-hit-ink: #FFF7F4; }
 .now-card--trip { --card-a: #FFF5F8; --card-b: #FBE3EC; --card-line: #E9B7CA; --card-edge: #D99BB3; }
 .now-card--cal  { --card-a: #FDF7FE; --card-b: #F4E6F7; --card-line: #DDBDE4; --card-edge: #C5A0CE; }
-.now-card--tax  { --card-a: #F4FBF5; --card-b: #E2F3E7; --card-line: #B5DCC1; --card-edge: #96C7A8; grid-column: 1 / -1; }
-.now-card--shop  { --card-a: #FFF8EE; --card-b: #FDECD8; --card-line: #EAC9A3; --card-edge: #D6AD7F; }
+.now-card--tax  { --card-a: #F4FBF5; --card-b: #E2F3E7; --card-line: #B5DCC1; --card-edge: #96C7A8; }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -140,7 +138,6 @@
   .now-card--trip { --card-a: #35202C; --card-b: #2C1924; --card-line: #5F3A4C; --card-edge: #150A10; }
   .now-card--cal  { --card-a: #2E2236; --card-b: #261C2D; --card-line: #5C4368; --card-edge: #150A10; }
   .now-card--tax  { --card-a: #1F2E26; --card-b: #17231C; --card-line: #3E6A51; --card-edge: #0F1A14; }
-  .now-card--shop  { --card-a: #3A2B20; --card-b: #30231A; --card-line: #6F5336; --card-edge: #150A10; }
 }
 
 * { box-sizing: border-box; }
@@ -302,6 +299,27 @@ body::before {
   font-size: .95rem;
   color: var(--ink-soft);
 }
+
+.hero-weather {
+  margin: 0;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 6px;
+  max-width: 100%;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 0 var(--edge);
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.hero-weather b { font-weight: 700; color: var(--ink); }
 
 .dollhouse {
   margin: 0;
@@ -678,18 +696,6 @@ body::before {
   box-shadow: 0 3px 0 #961C37;
 }
 .dday-row .now-line { line-height: 1.5; }
-.dday-mini {
-  display: inline-flex;
-  align-items: center;
-  min-height: 26px;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--flag-bg);
-  color: var(--flag-ink);
-  font-size: .8rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
 .tips {
   list-style: none;
   margin: 0;
@@ -797,7 +803,7 @@ body::before {
   color: var(--ink-soft);
 }
 
-/* 납부할 세금 카드 — 민트빛 지방세 고지서 */
+/* 납부할 세금 카드 — 민트빛 지방세 고지서 (완납 빈 상태) */
 .now-card--tax .now-top { flex-wrap: wrap; row-gap: 6px; }
 .tax-badge {
   flex: none;
@@ -814,104 +820,11 @@ body::before {
   letter-spacing: .02em;
   white-space: nowrap;
 }
-.tax-body {
-  display: grid;
-  gap: 12px 20px;
-  min-width: 0;
-}
-.tax-main {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-  padding: 12px 14px;
-  border-radius: 16px;
+.tax-badge--done {
   background: var(--paper);
-  border: 1.5px dashed var(--card-line);
-}
-.tax-name {
-  margin: 0;
-  font-size: .95rem;
-  font-weight: 800;
-  line-height: 1.4;
   color: var(--ink);
+  border: 1.5px solid var(--card-line);
 }
-.tax-name small { font-size: .88em; font-weight: 700; color: var(--ink-soft); }
-.tax-amount {
-  margin: 0;
-  font-size: 1.72rem;
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--ink);
-}
-.tax-amount small { font-size: .58em; font-weight: 700; margin-left: 2px; }
-.tax-meta {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 0;
-}
-.tax-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  min-width: 0;
-  padding: 9px 13px;
-  border-radius: 14px;
-  background: var(--gauge-bg);
-  border: 1.5px dashed var(--card-line);
-}
-.tax-row dt {
-  font-size: .84rem;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.tax-row dd {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  min-width: 0;
-  font-size: .95rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.tax-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-.tax-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  min-width: 44px;
-  padding: 12px 20px;
-  border-radius: 999px;
-  background: var(--flag-bg);
-  color: var(--flag-ink);
-  font-size: .95rem;
-  font-weight: 800;
-  line-height: 1.2;
-  text-decoration: none;
-  box-shadow: 0 3px 0 #961C37;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
-}
-.tax-link svg { flex: none; width: 17px; height: 17px; }
-.tax-link:active {
-  transform: translateY(2px);
-  filter: brightness(.94);
-  box-shadow: 0 1px 0 #961C37;
-}
-.tax-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 /* ── 3. 루미한테 바로 시키기 — 책상 위 메모 카드 ─────────────── */
 
@@ -1201,7 +1114,7 @@ body::before {
   .dollhouse { max-width: 520px; justify-self: end; }
 
   .now-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
-  .tax-body { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); align-items: center; }
+  .hero-weather { justify-content: flex-start; text-align: left; }
 
   .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ask { align-self: flex-end; }
@@ -1248,6 +1161,7 @@ body::before {
           <time class="mono" datetime="2026-12-29">2026.12.29 (화)</time>
         </p>
         <p class="hero-sub">혜림님의 하루를 챙기는 작은 방 — 지금 돌아가는 일과 부탁할 일을 한눈에 모아 두었어요.</p>
+        <p class="hero-weather">☀️ 오늘 <b class="mono">맑음 3/-7°C</b> · 미세먼지 <b>좋음</b> <span class="mono">(PM10 24 · PM2.5 14)</span> · 내일 <b class="mono">구름 많음 5/-5°C</b> <span class="mono">강수 13%</span></p>
       </div>
 
       <figure class="dollhouse">
@@ -1268,34 +1182,12 @@ body::before {
       <article class="notice-card" aria-labelledby="notice-1-title">
         <div class="notice-top">
           <span class="notice-badge">공지</span>
-          <span class="notice-date mono">12/28 <small>(월)</small></span>
-          <span class="notice-dday mono" aria-label="어제 일정 · 지남">지남</span>
-        </div>
-        <h3 class="notice-main" id="notice-1-title">희야송년회</h3>
-        <p class="notice-body">두기 이야기 하기 · 어제 진행</p>
-        <p class="notice-note">오늘 맑음 3/-7°C · PM10 24 좋음 / PM2.5 14 좋음 · 내일 구름 많음 5/-5°C · 강수 13%</p>
-      </article>
-
-      <article class="notice-card" aria-labelledby="notice-2-title">
-        <div class="notice-top">
-          <span class="notice-badge">공지</span>
           <span class="notice-date mono">12/31 <small>(목)</small></span>
           <span class="notice-dday mono" aria-label="2일 남았어요">D-2</span>
         </div>
-        <h3 class="notice-main" id="notice-2-title">Microsoft Copilot 로그인</h3>
+        <h3 class="notice-main" id="notice-1-title">Microsoft Copilot 로그인</h3>
         <p class="notice-body">새 환경(copilot.com)에 로그인해야 기존 기록이 유지돼요</p>
         <p class="notice-note">12/31까지 · 쓰시던 기록 있으면 연말 전에 한 번 확인</p>
-      </article>
-
-      <article class="notice-card" aria-labelledby="notice-3-title">
-        <div class="notice-top">
-          <span class="notice-badge">알림</span>
-          <span class="notice-date mono">12/28 <small>(월)</small></span>
-          <span class="notice-dday mono" aria-label="이전 완료">완료</span>
-        </div>
-        <h3 class="notice-main" id="notice-3-title">GitHub Pages 무료 이전 완료</h3>
-        <p class="notice-body">Netlify 크레딧 절약 · 무료 GitHub Pages로 옮겼어요</p>
-        <p class="notice-note">12/28 이전 · hyelume.github.io/lume-office-pages · Netlify 배포 중단</p>
       </article>
     </section>
 
@@ -1388,20 +1280,6 @@ body::before {
           <p class="now-line"><span class="mono">휴대폰 캘린더 오프라인</span> · 오늘 새 일정은 확인 전이에요</p>
         </article>
 
-        <!-- G마켓 스마일캐시 출석체크 -->
-        <article class="now-card now-card--shop" aria-labelledby="now-shop-title">
-          <div class="now-top">
-            <svg class="pic" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" focusable="false">
-              <path d="M13 15.5h18l2.4 21a3 3 0 0 1-3 3.4H13.6a3 3 0 0 1-3-3.4Z" fill="#FFE7C4" stroke="#D39A52" stroke-width="2.4" stroke-linejoin="round"/>
-              <path d="M16.5 16v-3.5a5.5 5.5 0 0 1 11 0V16" fill="none" stroke="#B97B32" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M17.6 27.2l3.4 3.4 6.6-7" fill="none" stroke="#8A5A1E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h3 id="now-shop-title">G마켓 스마일캐시 출석체크</h3>
-          </div>
-          <p class="now-line"><span class="mono">매일 08:30</span> 자동 실행 · 12/21까지 연속 <b class="mono">2일</b> 적립</p>
-          <p class="now-state">일시정지 · <span class="mono">12/22</span> 캡차 때문에 중단</p>
-        </article>
-
         <!-- 납부할 세금 -->
         <article class="now-card now-card--tax" aria-labelledby="now-tax-title">
           <div class="now-top">
@@ -1411,26 +1289,10 @@ body::before {
               <path d="M15.4 23.2 18 33l4-9 4 9 2.6-9.8M16 26.6h12M16 29.8h12" fill="none" stroke="#3F7A57" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
             <h3 id="now-tax-title">납부할 세금</h3>
-            <span class="tax-badge">미납</span>
+            <span class="tax-badge tax-badge--done">완납</span>
           </div>
-          <div class="tax-body">
-            <div class="tax-main">
-              <p class="tax-name">자동차세 <small>(2기분)</small></p>
-              <p class="tax-amount mono">123,600<small>원</small></p>
-            </div>
-            <dl class="tax-meta">
-              <div class="tax-row">
-                <dt>납부기한</dt>
-                <dd><span class="mono">2026.12.31 (목)</span>까지 <span class="dday-mini mono" aria-label="납부기한까지 2일 남았어요">D-2</span></dd>
-              </div>
-            </dl>
-          </div>
-          <div class="tax-actions">
-            <a class="tax-link" href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>위택스에서 납부하기</span>
-            </a>
-          </div>
+          <p class="now-line">납부할 세금이 없어요 ✨</p>
+          <p class="now-state"><span class="mono">2026-12</span> 자동차세 완납</p>
         </article>
 
       </div>
