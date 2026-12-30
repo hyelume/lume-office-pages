@@ -695,6 +695,11 @@ body::before {
   letter-spacing: .01em;
   box-shadow: 0 3px 0 #961C37;
 }
+.dday--stay {
+  font-size: 1.06rem;
+  letter-spacing: .02em;
+  padding: 11px 14px;
+}
 .dday-row .now-line { line-height: 1.5; }
 .tips {
   list-style: none;
@@ -1158,10 +1163,10 @@ body::before {
           <span class="pulse" aria-hidden="true"></span>
           <span>루미 근무 중</span>
           <span class="sep" aria-hidden="true">·</span>
-          <time class="mono" datetime="2026-12-30">2026.12.30 (수)</time>
+          <time class="mono" datetime="2026-12-31">2026.12.31 (목)</time>
         </p>
         <p class="hero-sub">오늘 하루를 챙기는 작은 방 — 지금 돌아가는 일과 부탁할 일을 한눈에 모아 두었어요.</p>
-        <p class="hero-weather">⛅ 오늘 <b class="mono">구름 많음 5/-5°C</b> · 지금 <b class="mono">-4°C</b> · 강수 <b class="mono">0%</b> · 대기질 <b>보통</b> <span class="mono">(PM10 33 · PM2.5 18)</span> · 내일 <b class="mono">비/눈 4/-7°C</b> <span class="mono">강수 55% · 저녁 강풍</span></p>
+        <p class="hero-weather">⛅ 오늘 <b class="mono">7/-3°C</b> · 오후 이슬비 조금 · 대기질 <b>좋음</b> <span class="mono">(PM10 10 · PM2.5 6)</span> · 내일 새해 일출 <b class="mono">07:40</b> · 강풍 <b class="mono">-9°C</b></p>
       </div>
 
       <figure class="dollhouse">
@@ -1183,7 +1188,7 @@ body::before {
         <div class="notice-top">
           <span class="notice-badge">공지</span>
           <span class="notice-date mono">12/31 <small>(목)</small></span>
-          <span class="notice-dday mono" aria-label="1일 남았어요">D-1</span>
+          <span class="notice-dday mono" aria-label="오늘 마감!">D-Day</span>
         </div>
         <h3 class="notice-main" id="notice-1-title">Microsoft Copilot 로그인</h3>
         <p class="notice-body">새 환경(copilot.com)에 로그인해야 기존 기록이 유지돼요</p>
@@ -1196,7 +1201,7 @@ body::before {
       <div class="sec-head">
         <div>
           <h2 id="now-title">지금 돌아가는 일</h2>
-          <p class="sec-sub">실시간 챙김 현황 · 2026년 12월 30일 수요일 기준</p>
+          <p class="sec-sub">실시간 챙김 현황 · 2026년 12월 31일 목요일 기준</p>
         </div>
       </div>
 
@@ -1215,15 +1220,15 @@ body::before {
           <div class="fx-grid">
             <div class="fx-item">
               <p class="fx-label">🇯🇵 엔화 <span class="mono">(100엔)</span></p>
-              <p class="fx-value"><span class="mono">815.9</span><small>원</small></p>
-              <p class="fx-delta mono is-down">▼ 4.4원 (-0.54%)</p>
-              <p class="fx-target"><span>목표 814원 이하 감시 중</span><br>장중 814.3원 · 기준까지 1.9원<br>52주 신저가권</p>
+              <p class="fx-value"><span class="mono">819.8</span><small>원</small></p>
+              <p class="fx-delta mono is-up">▲ 4.1원 (+0.50%)</p>
+              <p class="fx-target"><span>목표 814원 이하 감시 중</span><br>당일 저점 815.3원 · 814원대 감시 중<br>하나은행 고시 822.97원</p>
             </div>
             <div class="fx-item">
               <p class="fx-label">🇨🇳 위안화 <span class="mono">(1위안)</span></p>
-              <p class="fx-value"><span class="mono">199.7</span><small>원</small></p>
-              <p class="fx-delta mono is-down">▼ 0.6원 (-0.28%)</p>
-              <p class="fx-note">07:15 기준 · 52주 고점 200.2원</p>
+              <p class="fx-value"><span class="mono">200.4</span><small>원</small></p>
+              <p class="fx-delta mono is-up">▲ 0.9원 (+0.45%)</p>
+              <p class="fx-note">07:35 기준 · 52주 신고가권 200.7원</p>
             </div>
           </div>
           <div class="fx-foot">
@@ -1242,16 +1247,14 @@ body::before {
             <h3 id="now-trip-title">양양 더앤리조트 여행</h3>
           </div>
           <div class="dday-row">
-            <span class="dday mono" aria-label="오늘 출발해요">D-Day</span>
-            <p class="now-line"><span class="mono">오늘</span> 체크인 · 드디어 오늘 출발!<br>디럭스 더블</p>
+            <span class="dday dday--stay mono" aria-label="체크인 완료 · 여행 중">여행 중</span>
+            <p class="now-line"><span class="mono">12/31</span> 체크인 완료 · 여행 둘째 날<br>디럭스 더블</p>
           </div>
           <ul class="tips">
-            <li><b class="mono">12/30</b> 구름 조금 · <b class="mono">5/-1°C</b> · 강수 0%</li>
-            <li><b class="mono">12/31</b> 오후 5시 한때 이슬비 <b class="mono">6%</b> · 저녁 강풍 · <b class="mono">7/-2°C</b></li>
-            <li><b class="mono">1/1</b> 맑음 · 강풍 <b class="mono">최대 38km/h</b> · <b class="mono">-2/-9°C</b></li>
+            <li><b class="mono">12/31</b> 오후 3~4시·6시 약한 이슬비 <b class="mono">5~7%</b> · 저녁 강풍 · <b class="mono">7/-3°C</b></li>
+            <li><b class="mono">1/1</b> 새해 일출 <b class="mono">07:40</b> · 맑음 · 강풍 <b class="mono">최대 39km/h</b> · <b class="mono">-3/-9°C</b></li>
             <li>대기질 <b>좋음</b> <span class="mono">(PM10 10 · PM2.5 6)</span></li>
-            <li>수요일 스파온·가든온 <b class="mono">14:00</b> 오픈</li>
-            <li><b>N4동 고층</b> 객실 추천</li>
+            <li>1층 CU <b class="mono">07:00~01:00</b> · 파인 조식 <b class="mono">07:00~10:00</b></li>
           </ul>
         </article>
 
@@ -1274,7 +1277,7 @@ body::before {
                 <span class="cal-date mono">1/2<small>(토)</small></span>
                 <span class="cal-time mono">11:30</span>
               </span>
-              <span class="cal-title">마리 앙투아네트 스타일<span class="cal-dday mono" aria-label="3일 남음">D-3</span></span>
+              <span class="cal-title">마리 앙투아네트 스타일<span class="cal-dday mono" aria-label="2일 남음">D-2</span></span>
               <span class="cal-where">국립중앙박물관 · 네이버 예약</span>
             </li>
           </ul>
@@ -1385,7 +1388,7 @@ body::before {
 </main>
 
 <footer class="foot">
-  <p>루미 비서실 · <span class="mono">2026.12.30 (수)</span> 기준 · 루미가 오늘 하루를 챙깁니다</p>
+  <p>루미 비서실 · <span class="mono">2026.12.31 (목)</span> 기준 · 루미가 오늘 하루를 챙깁니다</p>
 </footer>
 
 <script>
